@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>КП №2 — Візуалізація графа</title>
+    <title>КП №3 — Обхід графа (BFS та DFS)</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="/images/67.png" type="image/x-icon">
 </head>
@@ -12,8 +12,12 @@
         <div>
             <label><strong>Тип графа:</strong></label>
             <select id="graphType" onchange="initGraph()">
-                <option value="1" selected>Орієнтований (1)</option>
-                <option value="0">Неорієнтований (0)</option>
+                <option>Неорієнтований</option>
+            </select>
+            <label><strong>Тип обходу:</strong></label>
+            <select id="algoType" onchange="initGraph()">
+                <option value="dfs">Пошук у глибину (DFS)</option>
+                <option value="bfs">Пошук у ширину (BFS)</option>
             </select>
         </div>
         <div>
@@ -30,6 +34,8 @@
 3 7
             </textarea>
         </div>
+        <label><strong>Початкова вершина:</strong></label><br>
+        <input type="number" id="startNode" placeholder="Початкова вершина" value="1" min="1">
         <button onclick="initGraph()" class="btn-primary">Побудувати граф</button>
     </div>
     
@@ -63,19 +69,14 @@
                     <table id="matrixS"></table>
                 </div>
                 <div>
-                    <h3>Матриця мінімальних відстаней V</h3>
-                    <table id="matrixV"></table>
-                </div>
-                <div>
-                    <h3>Матриця досяжності D</h3>
-                    <table id="matrixD"></table>
+                    <h3>Матриця інцидентності I</h3>
+                    <table id="matrixI"></table>
                 </div>
             </div>
-            <h3>Метричні характеристики:</h3>
-            <div id="diameter"></div>
-            <div id="radius"></div>
-            <div id="center"></div>
-            <div id="cycles"></div>
+            <h3>Поточний стан черги/стеку</h3>
+                <div id="structureState"></div>
+                <h3>Перелік вершин обходу</h3>
+            <div id="traversalResult"></div>
         </div>
     </div>
 
